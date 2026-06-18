@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Favoritos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>❤️ Meus Favoritos</h1>
+
+    {% if pratos_favoritos %}
+
+        <div class="cards">
+
+            {% for prato in pratos_favoritos %}
+
+            <div class="card">
+
+                <h2>{{ prato.nome }}</h2>
+
+                <p class="favoritado">
+                    ❤️ Prato Favorito
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h2>Nenhum prato favoritado.</h2>
+            <p>Volte ao cardápio e adicione alguns pratos.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="btn-voltar"
+       href="{{ url_for('cardapio') }}">
+       Voltar ao Cardápio
+    </a>
+
+</div>
+
+</body>
+</html>

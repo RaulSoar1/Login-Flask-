@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🍽️ Cardápio Digital</h1>
+
+    <div class="cards">
+
+        {% for prato in pratos %}
+        <div class="card">
+
+            <h2>{{ prato.nome }}</h2>
+
+            <a class="btn" href="/favoritar/{{ prato.id }}">
+                Favoritar / Remover
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a class="btn-ver" href="/favoritos">
+        Ver Meus Favoritos
+    </a>
+
+</div>
+
+</body>
+</html>
